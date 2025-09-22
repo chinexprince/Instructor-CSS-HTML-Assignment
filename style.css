@@ -1,0 +1,93 @@
+/* --- General Styling --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.profile-container {
+    width: 90%;
+    max-width: 900px;
+    box-sizing: border-box;
+    
+    /* --- CSS Grid Layout for Desktop --- */
+    display: grid;
+    grid-template-areas:
+        "top-section top-section"
+        "hobbies aspirations";
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* --- Section Styling --- */
+.box {
+    background-color: #d1e9f7;
+    border: 2px dashed #333;
+    border-radius: 20px;
+    padding: 25px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+h3 {
+    margin-top: 0;
+    font-size: 1.5em;
+    color: #4a4a4a;
+}
+
+/* --- Top Section Grid --- */
+.top-section {
+    grid-area: top-section;
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Creates two columns for the profile pic and text */
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    background-color: #a4c9e3;
+    border: 2px dashed #333;
+    border-radius: 50%; /* Makes the box a circle */
+    justify-self: center; /* Centers the circle horizontally */
+}
+
+/* --- Individual Section Placement --- */
+.hobbies-section {
+    grid-area: hobbies;
+}
+
+.aspirations-section {
+    grid-area: aspirations;
+}
+
+/* --- Responsive Design (Mobile) --- */
+@media (max-width: 768px) {
+    .profile-container {
+        /* Stacks all sections vertically on smaller screens */
+        grid-template-areas:
+            "top-section"
+            "hobbies"
+            "aspirations";
+        grid-template-columns: 1fr;
+    }
+
+    .top-section {
+        /* Stacks the profile pic and text vertically */
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .profile-pic {
+        margin: 0 auto 15px; /* Adds space below the circle */
+    }
+}
